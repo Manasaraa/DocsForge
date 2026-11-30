@@ -38,7 +38,7 @@
   <meta name="twitter:title" content="Set up DocsForge locally: install, connect, first question">
   <meta name="twitter:description" content="Step-by-step setup for DocsForge on Windows, macOS or Linux: install it with pipx, check it runs, add it to Claude Code, Cursor or any MCP client, and ask a question.">
   <meta name="twitter:image" content="https://docsforge.vercel.app/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://docsforge.vercel.app/#website","url":"https://docsforge.vercel.app/","name":"DocsForge","alternateName":["DocsForge MCP server","docsforge.vercel.app"],"inLanguage":"en","publisher":{"@id":"https://docsforge.vercel.app/#developer"}},{"@type":"Person","@id":"https://docsforge.vercel.app/#developer","name":"Raj Patel","url":"https://portfolio-raj-25.netlify.app/","sameAs":["https://portfolio-raj-25.netlify.app/","https://www.linkedin.com/in/raj-patel5/","https://github.com/R204570"]},{"@type":"SoftwareApplication","@id":"https://docsforge.vercel.app/#software","name":"DocsForge","url":"https://docsforge.vercel.app/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"An open-source MCP server that finds a library's official documentation from its name, verifies it, harvests it and serves it to AI agents and coding assistants.","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/R204570/DocsForge","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://docsforge.vercel.app/#developer"},"image":"https://docsforge.vercel.app/og.png"},{"@type":"WebPage","@id":"https://docsforge.vercel.app/setup","url":"https://docsforge.vercel.app/setup","name":"Set up DocsForge locally: install, connect, first question","description":"Step-by-step setup for DocsForge on Windows, macOS or Linux: install it with pipx, check it runs, add it to Claude Code, Cursor or any MCP client, and ask a question.","isPartOf":{"@id":"https://docsforge.vercel.app/#website"},"about":{"@id":"https://docsforge.vercel.app/#software"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://docsforge.vercel.app/og.png"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DocsForge","item":"https://docsforge.vercel.app/"},{"@type":"ListItem","position":2,"name":"Setup","item":"https://docsforge.vercel.app/setup"}]}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://docsforge.vercel.app/#website","url":"https://docsforge.vercel.app/","name":"DocsForge","alternateName":["DocsForge MCP server","docsforge.vercel.app"],"inLanguage":"en","publisher":{"@id":"https://docsforge.vercel.app/#developer"}},{"@type":"Person","@id":"https://docsforge.vercel.app/#developer","name":"Raj Patel","url":"https://portfolio-raj-25.netlify.app/","sameAs":["https://portfolio-raj-25.netlify.app/","https://www.linkedin.com/in/raj-patel5/","https://github.com/R204570"]},{"@type":"SoftwareApplication","@id":"https://docsforge.vercel.app/#software","name":"DocsForge","url":"https://docsforge.vercel.app/","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"An open-source MCP server that finds a library's official documentation from its name, verifies it, harvests it and serves it to AI agents and coding assistants.","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/Manasaraa/DocsForge","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://docsforge.vercel.app/#developer"},"image":"https://docsforge.vercel.app/og.png"},{"@type":"WebPage","@id":"https://docsforge.vercel.app/setup","url":"https://docsforge.vercel.app/setup","name":"Set up DocsForge locally: install, connect, first question","description":"Step-by-step setup for DocsForge on Windows, macOS or Linux: install it with pipx, check it runs, add it to Claude Code, Cursor or any MCP client, and ask a question.","isPartOf":{"@id":"https://docsforge.vercel.app/#website"},"about":{"@id":"https://docsforge.vercel.app/#software"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://docsforge.vercel.app/og.png"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DocsForge","item":"https://docsforge.vercel.app/"},{"@type":"ListItem","position":2,"name":"Setup","item":"https://docsforge.vercel.app/setup"}]}}]}</script>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -497,7 +497,7 @@ a.inline:hover { text-decoration-color: var(--accent); }
       <a href="/setup" aria-current="page">Setup</a>
       <a href="/connect">Connect</a>
       <a href="/contributors" class="wide">Contributors</a>
-      <a href="https://github.com/R204570/DocsForge" class="ext" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 L8 2 M3.5 2 H8 V6.5"/></svg></a>
+      <a href="https://github.com/Manasaraa/DocsForge" class="ext" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 L8 2 M3.5 2 H8 V6.5"/></svg></a>
     </nav>
     <span class="chip">v{{VERSION}}</span>
   </div>
@@ -549,9 +549,9 @@ pipx ensurepath</pre></div>
 
   <section class="section" id="install">
     <h2 class="rv">2. Install DocsForge</h2>
-    <div class="codeblock rv"><pre>pipx install git+https://github.com/R204570/DocsForge</pre></div>
+    <div class="codeblock rv"><pre>pipx install git+https://github.com/Manasaraa/DocsForge</pre></div>
     <p class="note">Install from GitHub exactly as shown: the <code>docsforge</code> package on PyPI is an unrelated project, so <code>pipx install docsforge</code> gets you something else. Default Python older than 3.11? Add <code>--python 3.12</code> (or whichever newer one you have).</p>
-    <div class="codeblock" style="margin-top:18px"><div class="bar">No Git on this machine? The same, from a download</div><pre>pipx install https://github.com/R204570/DocsForge/archive/refs/heads/main.zip</pre></div>
+    <div class="codeblock" style="margin-top:18px"><div class="bar">No Git on this machine? The same, from a download</div><pre>pipx install https://github.com/Manasaraa/DocsForge/archive/refs/heads/main.zip</pre></div>
     <p class="prose" style="margin-top:18px">You now have two commands: <code>docsforge-mcp</code>, the MCP server your client starts, and <code>docsforge</code>, a command-line harvester you can use on its own.</p>
   </section>
 
@@ -639,12 +639,12 @@ playwright install chromium</pre></div>
     <h2 class="rv">9. From a clone</h2>
     <p class="prose rv">If you want to change DocsForge itself, work from the repository instead:</p>
     <div class="platforms two rv-list">
-      <div class="codeblock"><div class="bar">Windows · PowerShell</div><pre>git clone https://github.com/R204570/DocsForge.git
+      <div class="codeblock"><div class="bar">Windows · PowerShell</div><pre>git clone https://github.com/Manasaraa/DocsForge.git
 cd DocsForge
 py -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[dev]"</pre></div>
-      <div class="codeblock"><div class="bar">macOS · Linux</div><pre>git clone https://github.com/R204570/DocsForge.git
+      <div class="codeblock"><div class="bar">macOS · Linux</div><pre>git clone https://github.com/Manasaraa/DocsForge.git
 cd DocsForge
 python3 -m venv .venv
 source .venv/bin/activate
@@ -655,7 +655,7 @@ pip install -e ".[dev]"</pre></div>
       <div class="codeblock"><div class="bar">Run it: this site and /mcp at http://127.0.0.1:8765</div><pre>python main.py</pre></div>
       <div class="codeblock"><div class="bar">Run the test suite</div><pre>pytest</pre></div>
     </div>
-    <p class="note">Point your client at the clone with the venv's own Python: <code>claude mcp add docsforge -- /path/to/DocsForge/.venv/bin/python /path/to/DocsForge/main.py</code> (on Windows, <code>.venv\Scripts\python.exe</code>). A clone keeps its docs in <code>knowledge_base/</code> beside <code>main.py</code>, not in your home folder. The <a class="inline" href="https://github.com/R204570/DocsForge/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">contributing guide</a> has the rest.</p>
+    <p class="note">Point your client at the clone with the venv's own Python: <code>claude mcp add docsforge -- /path/to/DocsForge/.venv/bin/python /path/to/DocsForge/main.py</code> (on Windows, <code>.venv\Scripts\python.exe</code>). A clone keeps its docs in <code>knowledge_base/</code> beside <code>main.py</code>, not in your home folder. The <a class="inline" href="https://github.com/Manasaraa/DocsForge/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">contributing guide</a> has the rest.</p>
   </section>
 
   <section class="section" id="trouble">
@@ -679,11 +679,11 @@ pip install -e ".[dev]"</pre></div>
       </div>
       <div class="qa">
         <h3>"requires a different Python"</h3>
-        <p>DocsForge needs Python 3.11 or newer. Install one from python.org, then <code>pipx install --python 3.12 git+https://github.com/R204570/DocsForge</code>.</p>
+        <p>DocsForge needs Python 3.11 or newer. Install one from python.org, then <code>pipx install --python 3.12 git+https://github.com/Manasaraa/DocsForge</code>.</p>
       </div>
       <div class="qa">
         <h3>"git" is not recognised</h3>
-        <p>Install Git, or skip it: <code>pipx install https://github.com/R204570/DocsForge/archive/refs/heads/main.zip</code> installs the same thing from a download.</p>
+        <p>Install Git, or skip it: <code>pipx install https://github.com/Manasaraa/DocsForge/archive/refs/heads/main.zip</code> installs the same thing from a download.</p>
       </div>
       <div class="qa">
         <h3>The model says a harvest is still running</h3>
@@ -691,7 +691,7 @@ pip install -e ".[dev]"</pre></div>
       </div>
       <div class="qa">
         <h3>Something else</h3>
-        <p><a class="inline" href="https://github.com/R204570/DocsForge/issues" target="_blank" rel="noopener noreferrer">Open an issue</a> with what you ran and what it printed. The log in <code>~/.docsforge/logs</code> usually shows what happened.</p>
+        <p><a class="inline" href="https://github.com/Manasaraa/DocsForge/issues" target="_blank" rel="noopener noreferrer">Open an issue</a> with what you ran and what it printed. The log in <code>~/.docsforge/logs</code> usually shows what happened.</p>
       </div>
     </div>
   </section>
@@ -702,10 +702,10 @@ pip install -e ".[dev]"</pre></div>
     <div class="l"><b><img src="/logo.svg" alt="" width="23" height="18">DocsForge</b><span>MIT License</span><a href="/#developer">Built by Raj Patel</a><span class="note">Bugs, bad extractions, ideas — open an issue.</span></div>
     <div class="r">
       <nav aria-label="Project">
-        <a href="https://github.com/R204570/DocsForge" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/R204570/DocsForge/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/Manasaraa/DocsForge" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Manasaraa/DocsForge/issues" target="_blank" rel="noopener noreferrer">Issues</a>
         <a href="/contributors">Contributors</a>
-        <a href="https://github.com/R204570/DocsForge/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute</a>
+        <a href="https://github.com/Manasaraa/DocsForge/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute</a>
       </nav>
       <nav aria-label="Developer">
         <a href="https://portfolio-raj-25.netlify.app/" target="_blank" rel="me noopener noreferrer">Portfolio</a>

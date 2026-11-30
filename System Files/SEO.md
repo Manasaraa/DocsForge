@@ -277,7 +277,7 @@ gives AI agents documentation for technologies they were not trained on.*
 **Project entry / About section**
 
 > **DocsForge** — an open-source MCP server that finds a library's official documentation from its name alone, verifies the page really documents it, harvests the whole set, and serves it to AI coding assistants like Claude Code, Cursor and Codex — with a coverage figure that says when a harvest is incomplete.
-> Website: https://docsforge.vercel.app · Code: https://github.com/R204570/DocsForge
+> Website: https://docsforge.vercel.app · Code: https://github.com/Manasaraa/DocsForge
 
 **Post ideas**, each linking to the site (LinkedIn renders the `og.png` card):
 

@@ -1,6 +1,6 @@
 # Contract v1: what a stored harvest says about itself
 
-Agreed in [Discussion #35](https://github.com/R204570/DocsForge/discussions/35) and tracked in [#42](https://github.com/R204570/DocsForge/issues/42). This is the specification. The code is `docsforge/store/contract.py` (renderer, parser, validator), and `docsforge/store/contract_v1.schema.json` is the JSON Schema for the frontmatter.
+Agreed in [Discussion #35](https://github.com/Manasaraa/DocsForge/discussions/35) and tracked in [#42](https://github.com/Manasaraa/DocsForge/issues/42). This is the specification. The code is `docsforge/store/contract.py` (renderer, parser, validator), and `docsforge/store/contract_v1.schema.json` is the JSON Schema for the frontmatter.
 
 A **revision** is one stored harvest of one corpus at one version. Under contract v1 it is a Markdown document that carries, in its frontmatter, everything needed to judge it without asking anyone.
 

@@ -2174,7 +2174,7 @@ def from_search(name: str, fetcher: Fetcher, budget=None,
 #: `from_search` holds itself to, and never a search engine's results page.
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 #: Wikimedia asks automated clients to name themselves and say where they live.
-WIKIDATA_HEADERS = {"User-Agent": f"DocsForge/{__version__} (+https://github.com/R204570/DocsForge)",
+WIKIDATA_HEADERS = {"User-Agent": f"DocsForge/{__version__} (+https://github.com/Manasaraa/DocsForge)",
                     "Accept": "application/json"}
 #: What a documentation lookup can mean, by Wikidata's "instance of". A plain
 #: search for `piet` is the painter Piet Mondrian and the first name; these

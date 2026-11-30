@@ -17,7 +17,7 @@ coding assistants — Claude Code, Cursor, Codex and any other MCP client.
 ## 🚀 In production — feedback and contributors can support
 
 **Found a bug, a bad extraction, or something that could work better?**
-[Open an issue](https://github.com/R204570/DocsForge/issues) with as much detail
+[Open an issue](https://github.com/Manasaraa/DocsForge/issues) with as much detail
 as you can. Every report makes it more reliable.
 
 **Want to contribute?** See [CONTRIBUTING.md](CONTRIBUTING.md), or email **rajpatel9408019@gmail.com** with the subject
@@ -104,8 +104,8 @@ System Files/           Architecture, PRD, Design, Workflow, Issues, Audit
 ## Installation
 
 ```bash
-pipx install git+https://github.com/R204570/DocsForge    # the `docsforge` CLI and `docsforge-mcp` server
-uv tool install git+https://github.com/R204570/DocsForge  # the same, with uv
+pipx install git+https://github.com/Manasaraa/DocsForge    # the `docsforge` CLI and `docsforge-mcp` server
+uv tool install git+https://github.com/Manasaraa/DocsForge  # the same, with uv
 ```
 
 Install from GitHub as shown: the `docsforge` package on PyPI is an unrelated
@@ -122,7 +122,7 @@ Or from a clone, which is what you want if you intend to change anything
 (a clone keeps its knowledge base in `knowledge_base/` beside `main.py`):
 
 ```bash
-git clone https://github.com/R204570/DocsForge.git
+git clone https://github.com/Manasaraa/DocsForge.git
 cd DocsForge
 pip install -e .                # or: pip install -r requirements.txt
 ```
