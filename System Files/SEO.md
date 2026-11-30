@@ -20,9 +20,9 @@ a crawler gets.
 
 | Path | What | Source |
 |---|---|---|
-| `/`, `/tools`, `/connect`, `/contributors` | the four public pages | `scripts/site_src/*.html` (contributors from `contributors.json`, below) |
+| `/`, `/tools`, `/setup`, `/connect`, `/contributors` | the five public pages | `scripts/site_src/*.html` (contributors from `contributors.json`, below) |
 | `/robots.txt` | allow everything public; keep `/mcp` and the OAuth endpoints out; name the sitemap | `ROBOTS` in `build_site.py` |
-| `/sitemap.xml` | the four pages at their canonical URLs, each with a `<lastmod>` that moves only when that page's built HTML changes | `sitemap()` in `build_site.py` |
+| `/sitemap.xml` | the five pages at their canonical URLs, each with a `<lastmod>` that moves only when that page's built HTML changes | `sitemap()` in `build_site.py` |
 | `/llms.txt` | the site described for language models ([llmstxt.org](https://llmstxt.org/)): what DocsForge is, its tools, where each part is documented | `llms_txt()` in `build_site.py` |
 | `/og.png` | the 1200 × 630 social-sharing card | `Logo/docsforge-og.png` |
 | `/apple-touch-icon.png`, `/icon-192.png`, `/icon-512.png`, `/site.webmanifest` | home-screen icons and the manifest naming them | `Logo/docsforge-icon-*.png`, `manifest()` |
@@ -31,18 +31,28 @@ a crawler gets.
 | `/<key>.txt` | the IndexNow key file, only when `DOCSFORGE_INDEXNOW_KEY` is set | `indexnow_key_file()` in `mcp_server.py` |
 
 The site's responses are gzip-compressed (the home page goes from 137 KB to
-21 KB); `/mcp` is left exactly as the SDK sends it.
+21 KB); `/mcp` is left exactly as the SDK sends it. A page asked for with a
+trailing slash (`/setup/`) is a permanent `308` to the page itself, so a
+search engine keeps one address; the router's own redirect would be a
+temporary `307`. Every page also sends `X-Content-Type-Options: nosniff`,
+`X-Frame-Options: SAMEORIGIN` and `Referrer-Policy:
+strict-origin-when-cross-origin` (`PAGE_SECURITY` in `mcp_server.py`); HSTS
+comes from Vercel.
 
-**Why production shows none of this before the merge:** Vercel builds
-`docsforge.vercel.app` from `main`. Until this work is merged, `/robots.txt`
-and `/sitemap.xml` there answer 404. Pull-request previews sit behind Vercel's
-login (Deployment Protection) and are `noindex` by Vercel itself, so search
-engines only ever see production.
+**Production shows only what `main` has:** Vercel builds
+`docsforge.vercel.app` from `main`, through its Git connection to the
+repository. That connection names the repository, so when the repository
+moved to `Manasaraa/DocsForge` it had to be pointed there (Vercel → the
+project → *Settings* → *Git*); until it is, merges stop deploying and the
+live site stays on the last commit Vercel saw. Pull-request previews sit
+behind Vercel's login (Deployment Protection) and are `noindex` by Vercel
+itself, so search engines only ever see production.
 
 Every page carries, stamped in by `scripts/build_site.py`:
 
 - a **`<title>`** and **meta description** of its own (the build refuses a
-  title over 65 characters or a description outside 70–170);
+  title over 65 characters or a description outside 70–160, about where a
+  result snippet is cut);
 - a **canonical URL** on `https://docsforge.vercel.app` — the one address in
   `docsforge.SITE_URL`. Preview deployments and self-hosted copies name the
   production page as canonical, so they never compete with it;
@@ -57,6 +67,14 @@ Every page carries, stamped in by `scripts/build_site.py`:
   A `Person` rather than an `Organization`:
   DocsForge is one developer's project, and the markup says only what the
   page says.
+
+The **setup guide** (`/setup`, listed in `GUIDES` in `build_site.py`) also
+shows *Updated <date>* under its opening paragraph and carries a
+`TechArticle` with its author, `datePublished` and `dateModified`. That date
+is the page's own sitemap `<lastmod>`, so the page, its markup and the
+sitemap always say the same thing, and it moves only when the page changes.
+Add a page to `GUIDES` (and put `<!--UPDATED-->` in its source) to give it
+the same.
 
 The home page has a **Frequently asked questions** section (`#faq`): what
 DocsForge is, who it is for, what an MCP server is and which tools it
@@ -113,7 +131,7 @@ Use a **URL-prefix property** — a Domain property needs a DNS record on
    re-checks periodically and drops the property if the tag disappears.
 5. *Sitemaps* → submit `https://docsforge.vercel.app/sitemap.xml`.
 6. *URL inspection* → enter `https://docsforge.vercel.app/` → **Request
-   indexing**. Repeat for `/tools`, `/connect` and `/contributors`.
+   indexing**. Repeat for `/tools`, `/setup`, `/connect` and `/contributors`.
 
 Google Analytics (the `G-KTBKMGZM75` tag already on every page) can verify
 the property too, if the same Google account owns it.
@@ -196,7 +214,12 @@ Automated, on every push (`tests/test_http_surface.py`):
 
 - each page has exactly one canonical, pointing at its own production URL;
 - Open Graph and Twitter tags are present and match the title and description;
-- titles and descriptions are unique across pages; no page says `noindex`;
+- titles and descriptions are unique across pages, descriptions 70–160
+  characters; no page says `noindex`;
+- a page at a trailing slash is a `308` to the page; every page sends the
+  three security headers;
+- `/setup` shows the same *Updated* date its `TechArticle` and its sitemap
+  `<lastmod>` carry;
 - the JSON-LD parses and names the developer and the repository;
 - `/robots.txt` allows `/`, keeps `/mcp` out and names the sitemap;
 - `/sitemap.xml` is valid and lists exactly the canonical pages, each serving
@@ -213,7 +236,7 @@ Automated, on every push (`tests/test_http_surface.py`):
 - verification tags appear only when configured, and are escaped.
 
 The build itself refuses a page with no canonical, more or less than one
-`<h1>`, a title over 65 characters or a description outside 70–170.
+`<h1>`, a title over 65 characters or a description outside 70–160.
 
 **Lighthouse** (v12, mobile emulation, throttled), run against a local
 server before this was merged:
@@ -252,7 +275,8 @@ there to tell search engines what the page is about.
 ## 6. GitHub
 
 The repository description and topics are set on GitHub itself (*About* →
-the gear icon), not in a file. Suggested, consistent with the site:
+the gear icon), not in a file. Set on `Manasaraa/DocsForge` as below; check
+them again if the repository ever moves:
 
 **Description**
 
@@ -303,7 +327,7 @@ preview deployment URL.
   `/sitemap.xml` and `/llms.txt` answer 200.
 - Set the verification variables (and the IndexNow key) in Vercel and submit
   the sitemap (sections 2–3a). This is the one step code cannot do.
-- Set the GitHub description, website and topics (section 6).
+- Run Lighthouse on `/setup`, which the table in section 5 predates.
 - Re-run Lighthouse after each design change; keep the SEO score at 100.
 - Watch Search Console → *Performance* for the queries the site actually
   appears for, and write for those rather than guessed keywords.

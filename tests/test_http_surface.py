@@ -8,6 +8,7 @@ without a token is checked through `main()` itself, since that rule lives
 there and nowhere else.
 """
 
+from html import unescape
 import json
 import os
 import re
@@ -138,6 +139,24 @@ def test_every_page_names_its_canonical_url_and_carries_share_metadata(gated, pa
     assert len(title) == len(description) == 1
     assert f'<meta property="og:title" content="{title[0]}">' in text
     assert f'<meta property="og:description" content="{description[0]}">' in text
+    # short enough that a result snippet shows all of it
+    assert 70 <= len(unescape(description[0])) <= 160, description[0]
+
+
+@pytest.mark.parametrize("path", PUBLIC[1:])
+def test_a_page_at_a_trailing_slash_moves_permanently(gated, path):
+    r = gated.get(path + "/", follow_redirects=False)
+    assert r.status_code == 308 and r.headers["location"] == path
+    r = gated.get(path + "/?ref=x", follow_redirects=False)
+    assert r.status_code == 308 and r.headers["location"] == path + "?ref=x"
+
+
+def test_pages_tell_browsers_not_to_sniff_frame_or_leak_the_path(gated):
+    for r in [gated.get(p) for p in PUBLIC] + [
+            gated.get("/no-such-page", headers={"Accept": "text/html"})]:
+        assert r.headers["x-content-type-options"] == "nosniff"
+        assert r.headers["x-frame-options"] == "SAMEORIGIN"
+        assert r.headers["referrer-policy"] == "strict-origin-when-cross-origin"
 
 
 def test_titles_and_descriptions_are_not_shared_between_pages(gated):
@@ -206,6 +225,22 @@ def test_sitemap_dates_each_page_and_robots_and_sitemap_are_real_files(gated):
     # Served exactly as committed: what is in the repository is what crawlers get.
     assert served == (mcp_server.SITE / "sitemap.xml").read_bytes()
     assert gated.get("/robots.txt").content == (mcp_server.SITE / "robots.txt").read_bytes()
+
+
+def test_the_setup_guide_shows_the_date_it_last_changed_and_its_markup_agrees(gated):
+    import xml.etree.ElementTree as ET
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    lastmod = {u.find("s:loc", ns).text: u.find("s:lastmod", ns).text
+               for u in ET.fromstring(gated.get("/sitemap.xml").content).findall("s:url", ns)}
+    text = gated.get("/setup").text
+    shown = re.findall(r'<p class="updated">Updated <time datetime="([\d-]+)">', text)
+    graph = next(json.loads(b)["@graph"] for b in re.findall(
+        r'<script type="application/ld\+json">(.*?)</script>', text, re.S) if "@graph" in b)
+    article = next(n for n in graph if n["@type"] == "TechArticle")
+    assert shown == [lastmod[SITE_URL + "/setup"]] == [article["dateModified"]]
+    assert article["datePublished"] <= article["dateModified"]
+    assert article["author"] == {"@id": f"{SITE_URL}/#developer"}
+    assert article["mainEntityOfPage"] == {"@id": SITE_URL + "/setup"}
 
 
 def test_the_home_page_faq_is_visible_and_its_markup_says_the_same(gated):

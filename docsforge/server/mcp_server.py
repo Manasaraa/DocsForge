@@ -50,7 +50,8 @@ from pydantic import Field
 from starlette.requests import Request
 from starlette.exceptions import HTTPException
 from starlette.middleware.gzip import GZipMiddleware
-from starlette.responses import FileResponse, JSONResponse, PlainTextResponse, Response
+from starlette.responses import (FileResponse, JSONResponse, PlainTextResponse,
+                                 RedirectResponse, Response)
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
@@ -199,6 +200,11 @@ PAGES = {"/": "index.html", "/tools": "tools.html", "/setup": "setup.html",
          "/connect": "connect.html", "/contributors": "contributors.html"}
 #: What any other address a browser asks for gets, with a 404 and noindex.
 NOT_FOUND = "404.html"
+#: Sent with every page: the browser takes the declared type rather than
+#: guessing one, no other site may frame the page, and other sites are told
+#: only which origin a visitor came from.
+PAGE_SECURITY = {"X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN",
+                 "Referrer-Policy": "strict-origin-when-cross-origin"}
 #: Everything else the site serves, at the path it is asked for by. The logo
 #: and favicon are also what the chat in `app.py` and the sign-in page in
 #: `oauth.py` ask for; the rest are for search engines (`robots.txt`,
@@ -273,7 +279,7 @@ def page(name: str, request: Request, status: int = 200) -> Response:
     headers = ({"Cache-Control": "public, max-age=300"} if status == 200 else
                {"Cache-Control": "no-cache", "X-Robots-Tag": "noindex"})
     return Response(body, status_code=status, media_type="text/html; charset=utf-8",
-                    headers=headers)
+                    headers={**headers, **PAGE_SECURITY})
 
 
 async def not_found(request: Request, exc: Exception) -> Response:
@@ -312,6 +318,20 @@ async def connect_page(request: Request) -> Response:
 @server.custom_route("/contributors", methods=["GET"], include_in_schema=False)
 async def contributors_page(request: Request) -> Response:
     return page(PAGES["/contributors"], request)
+
+
+def _moved_to(path: str):
+    async def endpoint(request: Request) -> Response:
+        query = request.url.query
+        return RedirectResponse(path + (f"?{query}" if query else ""), status_code=308)
+    return endpoint
+
+
+# `/setup/` is `/setup`, and says so permanently (308), so a search engine
+# keeps one address. The router's own slash redirect would be a temporary 307.
+for _path in PAGES:
+    if _path != "/":
+        server.custom_route(_path + "/", methods=["GET"], include_in_schema=False)(_moved_to(_path))
 
 
 def site_file(path: str) -> Response:
