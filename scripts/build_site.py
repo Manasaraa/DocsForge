@@ -24,7 +24,9 @@ sources but marked noindex.
 
 Search metadata is stamped here too, from each page's own <title> and meta
 description so the two can never disagree: the canonical URL, Open Graph and
-Twitter card tags, and Schema.org JSON-LD. The developer's links live in
+Twitter card tags, and Schema.org JSON-LD. A guide (GUIDES) also shows the
+date it last changed, which is its sitemap <lastmod>, and is marked up as a
+TechArticle carrying that date. The developer's links live in
 DEVELOPER below and nowhere else; the footer and the home page's "Built by"
 section are both drawn from them. A third placeholder,
 `{{SITE_VERIFICATION}}`, is filled by the server from the environment — see
@@ -59,6 +61,11 @@ PAGES = ("index", "tools", "setup", "connect", "contributors")
 #: Where each page is served, for its canonical URL.
 PATHS = {"index": "/", "tools": "/tools", "setup": "/setup", "connect": "/connect",
          "contributors": "/contributors"}
+#: Pages a reader follows step by step, with the date each was first
+#: published. Each shows when it last changed, under its lead paragraph, and
+#: is marked up as a TechArticle carrying that date. It is the page's own
+#: sitemap <lastmod>, so the page, its markup and the sitemap always agree.
+GUIDES = {"setup": "2026-11-27"}
 
 #: The person behind DocsForge. `rel="me"` on these links, and `sameAs` in the
 #: structured data, tie the three profiles to the site.
@@ -344,7 +351,17 @@ GTAG = f'''<!-- Google tag (gtag.js) -->
   </script>'''
 
 
-def structured_data(page: str, title: str, description: str) -> dict:
+def utc_today() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+
+
+def updated_line(date: str) -> str:
+    """The visible "Updated" line on a guide."""
+    d = datetime.date.fromisoformat(date)
+    return f'<p class="updated">Updated <time datetime="{date}">{d.day} {d:%B %Y}</time></p>'
+
+
+def structured_data(page: str, title: str, description: str, updated: str | None = None) -> dict:
     """Schema.org JSON-LD: the site, its author, the software, and this page.
 
     A Person, not an Organization: DocsForge is one developer's project, and
@@ -379,6 +396,13 @@ def structured_data(page: str, title: str, description: str) -> dict:
                                  "itemListElement": [{"@type": "ListItem", "position": i, "item": p}
                                                      for i, p in enumerate(people, 1)]}
     graph = [website, person, software, webpage]
+    if page in GUIDES:
+        graph.append({"@type": "TechArticle", "@id": f"{url}#guide", "headline": title,
+                      "description": description, "inLanguage": "en",
+                      "datePublished": GUIDES[page], "dateModified": updated,
+                      "author": {"@id": person["@id"]}, "publisher": {"@id": person["@id"]},
+                      "mainEntityOfPage": {"@id": url}, "isPartOf": {"@id": website["@id"]},
+                      "about": {"@id": software["@id"]}, "image": OG_IMAGE[0]})
     if page == "index":
         graph.append({"@type": "FAQPage", "@id": f"{url}#faq", "isPartOf": {"@id": url},
                       "mainEntity": [{"@type": "Question", "name": q,
@@ -391,7 +415,7 @@ def structured_data(page: str, title: str, description: str) -> dict:
     return {"@context": "https://schema.org", "@graph": graph}
 
 
-def seo(page: str, html: str) -> str:
+def seo(page: str, html: str, updated: str | None = None) -> str:
     """Canonical, social and structured metadata, from the page's own title
     and description."""
     title = htmllib.unescape(re.search(r"<title>(.*?)</title>", html).group(1))
@@ -401,7 +425,7 @@ def seo(page: str, html: str) -> str:
     image, w, h = OG_IMAGE
     # double-quoted attributes: `"` must be escaped, an apostrophe need not be
     q = lambda v: htmllib.escape(str(v), quote=False).replace('"', "&quot;")  # noqa: E731
-    ld = json.dumps(structured_data(page, title, description), ensure_ascii=False,
+    ld = json.dumps(structured_data(page, title, description, updated), ensure_ascii=False,
                     separators=(",", ":")).replace("</", "<\\/")
     # The site name, on the home page, also on its own and in exactly the form
     # Google's site-name documentation shows: the signal it weighs most. Same
@@ -438,13 +462,20 @@ def seo(page: str, html: str) -> str:
     ] + ([site_name] if site_name else []))
 
 
-def build(page: str, css: str, js: str, picker: str) -> str:
+def build(page: str, css: str, js: str, picker: str, updated: str | None = None) -> str:
+    """One page. A guide carries `updated`, by default the date the committed
+    sitemap gives it; `main()` passes today's when the page has changed."""
     listed = page in PATHS
+    if page in GUIDES and updated is None:
+        updated = recorded_lastmods().get(PATHS[page]) or utc_today()
     # The picker never offers the public site's own /mcp as somewhere to
     # connect: that deployment is private. It learns the address from here.
     picker = picker.replace("__SITE_URL__", SITE_URL)
     html = (SRC / f"{page}.html").read_text(encoding="utf-8")
-    html = html.replace("<!--SEO-->", seo(page, html) if listed else f"{NOINDEX}\n  {HOME_ICONS}")
+    assert html.count("<!--UPDATED-->") == (1 if page in GUIDES else 0), (page, "updated marker")
+    html = html.replace("<!--UPDATED-->", updated_line(updated) if page in GUIDES else "")
+    html = html.replace("<!--SEO-->", seo(page, html, updated) if listed
+                        else f"{NOINDEX}\n  {HOME_ICONS}")
     html = html.replace("<!--DEVELOPER-->", developer() if page == "index" else "")
     html = html.replace("<!--FAQ-->", faq() if page == "index" else "")
     html = html.replace("<!--CONTRIBUTORS-->", contributors() if page == "contributors" else "")
@@ -485,7 +516,9 @@ def build(page: str, css: str, js: str, picker: str) -> str:
     title = re.search(r"<title>(.*?)</title>", html).group(1)
     description = re.search(r'<meta name="description" content="([^"]*)">', html).group(1)
     assert 10 <= len(title) <= 65, (page, "title length", len(title))
-    assert 70 <= len(description) <= 170, (page, "description length", len(description))
+    # Google states no limit, but cuts a snippet at a width of about 160 characters.
+    assert 70 <= len(htmllib.unescape(description)) <= 160, (page, "description length",
+                                                             len(description))
     assert 'href="#"' not in html, (page, "unresolved href")
     assert "YOUR-HOST" not in html, (page, "host placeholder")
     return html
@@ -581,12 +614,15 @@ def main() -> int:
     # A page keeps its sitemap date unless its built HTML changed, so
     # rebuilding an untouched site moves nothing and the dates stay honest.
     before = recorded_lastmods()
-    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    today = utc_today()
     dates = {}
     for page in PAGES + UNLISTED:
         html = build(page, css, js, picker)
         target = SITE / f"{page}.html"
         unchanged = target.exists() and target.read_text(encoding="utf-8") == html
+        if page in GUIDES and not unchanged:
+            # Built with the date it had; since that differs, it changed today.
+            html = build(page, css, js, picker, updated=today)
         target.write_text(html, encoding="utf-8")
         print(f"{page}.html  {len(html):,} bytes")
         if page in PATHS:
