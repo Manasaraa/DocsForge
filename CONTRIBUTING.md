@@ -9,7 +9,7 @@ welcome.
 ## Report a problem
 
 Found a bug, a bad extraction, or a library DocsForge resolves to the wrong
-documentation? [Open an issue](https://github.com/R204570/DocsForge/issues)
+documentation? [Open an issue](https://github.com/Manasaraa/DocsForge/issues)
 with as much detail as you can: the tool you called, the name or URL you gave
 it, what came back, and what you expected. Every report makes it more
 reliable.
@@ -30,7 +30,7 @@ much as new crawling strategies.
 ## Working on the code
 
 ```bash
-git clone https://github.com/R204570/DocsForge.git
+git clone https://github.com/Manasaraa/DocsForge.git
 cd DocsForge
 pip install -r requirements.txt pytest
 python -m pytest -q

@@ -3,8 +3,8 @@
 # Until this file existed there was no way to install DocsForge except to clone
 # it. Both commands below are the product surface:
 #
-#   pipx install git+https://github.com/R204570/DocsForge                 # docsforge + docsforge-mcp
-#   uvx --from git+https://github.com/R204570/DocsForge docsforge-mcp     # MCP server, no install
+#   pipx install git+https://github.com/Manasaraa/DocsForge                 # docsforge + docsforge-mcp
+#   uvx --from git+https://github.com/Manasaraa/DocsForge docsforge-mcp     # MCP server, no install
 #
 # Not `pipx install docsforge`: that name on PyPI belongs to an unrelated
 # project (a MkDocs replacement), so publishing there needs another
@@ -93,8 +93,8 @@ docsforge-mcp = "docsforge.server.mcp_server:main"
 [project.urls]
 Homepage = "https://docsforge.vercel.app/"
 Documentation = "https://docsforge.vercel.app/tools"
-Repository = "https://github.com/R204570/DocsForge"
-Issues = "https://github.com/R204570/DocsForge/issues"
+Repository = "https://github.com/Manasaraa/DocsForge"
+Issues = "https://github.com/Manasaraa/DocsForge/issues"
 
 [tool.setuptools.dynamic]
 version = { attr = "docsforge.__version__" }

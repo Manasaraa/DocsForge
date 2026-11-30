@@ -25,7 +25,7 @@ from docsforge.server import mcp_server
 from docsforge.store import kb_store
 
 ROOT = Path(__file__).resolve().parent.parent
-INSTALL = "pipx install git+https://github.com/R204570/DocsForge"
+INSTALL = "pipx install git+https://github.com/Manasaraa/DocsForge"
 #: The bare name, as a command: what installs somebody else's package.
 WRONG = re.compile(r"(pipx|pip|uv tool) install docsforge(?![\w\-\[])|uvx --from docsforge\b")
 #: The same, given as a line to run — the README and pyproject.toml mention it
@@ -122,7 +122,7 @@ def test_the_setup_guide_gives_the_commands_that_work(site):
                  "docsforge-mcp --list", "claude mcp add docsforge --scope user -- docsforge-mcp",
                  '"command": "docsforge-mcp"', "pipx reinstall docsforge",
                  "pipx uninstall docsforge",
-                 "pipx install https://github.com/R204570/DocsForge/archive/refs/heads/main.zip",
+                 "pipx install https://github.com/Manasaraa/DocsForge/archive/refs/heads/main.zip",
                  "~/.docsforge/knowledge_base/"):
         assert line in html, line
 
