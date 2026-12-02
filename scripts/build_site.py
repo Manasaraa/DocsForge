@@ -10,7 +10,9 @@ every page is self-contained (fonts still come from Google Fonts, with a
 system fallback, and the Google tag is the one outside script), and two
 placeholders left for the server to fill at
 request time — `{{VERSION}}` from the package and `{{BASE_URL}}` from the
-request. The logo and favicon are the site's only files besides the pages:
+request. The repository's address is REPO below and nowhere else: a source
+writes `{{REPO}}` and it is filled in here, so moving the repository is a
+one-line change. The logo and favicon are the site's only files besides the pages:
 copied from Logo/ at the repository root to site/logo.svg and
 site/favicon.ico, which every DocsForge page asks for by those two paths,
 and the social-sharing card, Logo/docsforge-og.png, copied to site/og.png.
@@ -203,7 +205,11 @@ def shown(href: str) -> str:
 
 
 ME = "me noopener noreferrer"
-DEV_NAV = "\n        ".join(external(label, href, ME) for label, href in DEVELOPER["links"])
+#: In the footer the developer's GitHub profile sits beside the repository's
+#: own "GitHub" link, so there it says whose it is.
+FOOT_LABELS = {"GitHub": f"{DEVELOPER['name'].split()[0]}'s GitHub"}
+DEV_NAV = "\n        ".join(external(FOOT_LABELS.get(label, label), href, ME)
+                           for label, href in DEVELOPER["links"])
 
 FOOT = f'''<footer class="foot">
   <div class="wrap">
@@ -233,7 +239,7 @@ def developer() -> str:
     <div class="dev rv">
       <div>
         <h2>Built by {DEVELOPER["name"]}</h2>
-        <p class="prose" style="margin-top:12px">DocsForge is designed, built and maintained by {DEVELOPER["name"]}. Found a bug or a bad extraction, have an idea, or want to contribute? Open an issue on GitHub, or reach out directly. <a class="inline" href="/contributors">Meet everyone who has contributed</a>.</p>
+        <p class="prose" style="margin-top:12px">DocsForge is designed, built and maintained by {DEVELOPER["name"]}. Found a bug or a bad extraction, have an idea, or want to contribute? <a class="inline" href="{REPO}/issues" target="_blank" rel="noopener noreferrer">Open an issue on GitHub</a>, or reach out directly. <a class="inline" href="/contributors">Meet everyone who has contributed</a>.</p>
       </div>
       <div class="dev-links">
 {links}
@@ -472,6 +478,9 @@ def build(page: str, css: str, js: str, picker: str, updated: str | None = None)
     # connect: that deployment is private. It learns the address from here.
     picker = picker.replace("__SITE_URL__", SITE_URL)
     html = (SRC / f"{page}.html").read_text(encoding="utf-8")
+    assert not re.search(r"github\.com/[^/\"'<\s]+/DocsForge", html, re.I), \
+        (page, "a repository link written out: write {{REPO}}")
+    html = html.replace("{{REPO}}", REPO)
     assert html.count("<!--UPDATED-->") == (1 if page in GUIDES else 0), (page, "updated marker")
     html = html.replace("<!--UPDATED-->", updated_line(updated) if page in GUIDES else "")
     html = html.replace("<!--SEO-->", seo(page, html, updated) if listed
