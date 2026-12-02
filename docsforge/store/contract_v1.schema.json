@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Manasaraa/DocsForge/blob/main/docsforge/store/contract_v1.schema.json",
+  "$id": "https://github.com/ManovaTech/DocsForge/blob/main/docsforge/store/contract_v1.schema.json",
   "title": "DocsForge contract v1 — revision frontmatter",
   "description": "The YAML frontmatter at the top of a contract-v1 revision. Every value is written as JSON. See System Files/Contract.md.",
   "type": "object",

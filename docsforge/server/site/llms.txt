@@ -2,7 +2,7 @@
 
 > An open-source documentation MCP server. Given the name of a library, framework or tool, DocsForge finds its official documentation through the package registries, verifies that the page really documents it, harvests the whole set as Markdown, and serves it to AI agents and coding assistants over the Model Context Protocol, with a coverage figure that says when a harvest is incomplete.
 
-Built by Raj Patel (https://portfolio-raj-25.netlify.app/). MIT licensed. Install with `pipx install git+https://github.com/Manasaraa/DocsForge` (the `docsforge` package on PyPI is an unrelated project). It runs on your own machine; there is no public hosted server.
+Built by Raj Patel (https://portfolio-raj-25.netlify.app/). MIT licensed. Install with `pipx install git+https://github.com/ManovaTech/DocsForge` (the `docsforge` package on PyPI is an unrelated project). It runs on your own machine; there is no public hosted server.
 
 Its 13 MCP tools: learn_technology, harvest_docs, harvest_status, find_docs, scan_project, fetch_docs, save_docs, detect_source_type, search_knowledge_base, read_knowledge_base, list_knowledge_base, forget_resolution, forget_selection.
 
@@ -16,5 +16,5 @@ Its 13 MCP tools: learn_technology, harvest_docs, harvest_status, find_docs, sca
 
 ## Source
 
-- [README](https://github.com/Manasaraa/DocsForge#readme): installation, the CLI, the MCP server, the web chat, and deployment
-- [Contributing](https://github.com/Manasaraa/DocsForge/blob/main/CONTRIBUTING.md): how to report a problem or propose a change
+- [README](https://github.com/ManovaTech/DocsForge#readme): installation, the CLI, the MCP server, the web chat, and deployment
+- [Contributing](https://github.com/ManovaTech/DocsForge/blob/main/CONTRIBUTING.md): how to report a problem or propose a change

@@ -42,7 +42,7 @@ comes from Vercel.
 **Production shows only what `main` has:** Vercel builds
 `docsforge.vercel.app` from `main`, through its Git connection to the
 repository. That connection names the repository, so when the repository
-moved to `Manasaraa/DocsForge` it had to be pointed there (Vercel → the
+moved to `ManovaTech/DocsForge` it had to be pointed there (Vercel → the
 project → *Settings* → *Git*); until it is, merges stop deploying and the
 live site stays on the last commit Vercel saw. Pull-request previews sit
 behind Vercel's login (Deployment Protection) and are `noindex` by Vercel
@@ -275,7 +275,7 @@ there to tell search engines what the page is about.
 ## 6. GitHub
 
 The repository description and topics are set on GitHub itself (*About* →
-the gear icon), not in a file. Set on `Manasaraa/DocsForge` as below; check
+the gear icon), not in a file. Set on `ManovaTech/DocsForge` as below; check
 them again if the repository ever moves:
 
 **Description**
@@ -301,7 +301,7 @@ gives AI agents documentation for technologies they were not trained on.*
 **Project entry / About section**
 
 > **DocsForge** — an open-source MCP server that finds a library's official documentation from its name alone, verifies the page really documents it, harvests the whole set, and serves it to AI coding assistants like Claude Code, Cursor and Codex — with a coverage figure that says when a harvest is incomplete.
-> Website: https://docsforge.vercel.app · Code: https://github.com/Manasaraa/DocsForge
+> Website: https://docsforge.vercel.app · Code: https://github.com/ManovaTech/DocsForge
 
 **Post ideas**, each linking to the site (LinkedIn renders the `og.png` card):
 
