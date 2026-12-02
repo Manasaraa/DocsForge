@@ -53,7 +53,7 @@ from diagrams import DIAGRAMS  # noqa: E402
 
 from docsforge import SITE_URL  # noqa: E402
 
-REPO = "https://github.com/Manasaraa/DocsForge"
+REPO = "https://github.com/ManovaTech/DocsForge"
 SRC = ROOT / "scripts" / "site_src"
 SITE = ROOT / "docsforge" / "server" / "site"
 

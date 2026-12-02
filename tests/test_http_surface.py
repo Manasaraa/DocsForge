@@ -89,7 +89,7 @@ def test_site_pages_link_only_to_each_other_github_and_the_developer(gated):
     for path in ("/", "/tools", "/setup", "/connect", "/contributors"):
         hrefs = set(re.findall(r'href="([^"]+)"', gated.get(path).text))
         for h in hrefs:
-            assert (h.startswith(("/", "https://github.com/Manasaraa/DocsForge",
+            assert (h.startswith(("/", "https://github.com/ManovaTech/DocsForge",
                                   "https://fonts.g", SITE_URL + "/"))
                     or h in DEVELOPER_LINKS or h in profiles), (path, h)
         # every internal page link resolves
@@ -177,7 +177,7 @@ def test_structured_data_parses_and_names_the_developer(gated, path):
     assert {"WebSite", "Person", "SoftwareApplication", "WebPage"} <= set(graph)
     assert graph["Person"]["name"] == "Raj Patel"
     assert graph["Person"]["sameAs"] == list(DEVELOPER_LINKS)
-    assert graph["SoftwareApplication"]["codeRepository"] == "https://github.com/Manasaraa/DocsForge"
+    assert graph["SoftwareApplication"]["codeRepository"] == "https://github.com/ManovaTech/DocsForge"
     assert graph["WebPage"]["url"] == SITE_URL + path
 
 

@@ -64,9 +64,9 @@ pipx ensurepath</pre></div>
 
   <section class="section" id="install">
     <h2 class="rv">2. Install DocsForge</h2>
-    <div class="codeblock rv"><pre>pipx install git+https://github.com/Manasaraa/DocsForge</pre></div>
+    <div class="codeblock rv"><pre>pipx install git+https://github.com/ManovaTech/DocsForge</pre></div>
     <p class="note">Install from GitHub exactly as shown: the <code>docsforge</code> package on PyPI is an unrelated project, so <code>pipx install docsforge</code> gets you something else. Default Python older than 3.11? Add <code>--python 3.12</code> (or whichever newer one you have).</p>
-    <div class="codeblock" style="margin-top:18px"><div class="bar">No Git on this machine? The same, from a download</div><pre>pipx install https://github.com/Manasaraa/DocsForge/archive/refs/heads/main.zip</pre></div>
+    <div class="codeblock" style="margin-top:18px"><div class="bar">No Git on this machine? The same, from a download</div><pre>pipx install https://github.com/ManovaTech/DocsForge/archive/refs/heads/main.zip</pre></div>
     <p class="prose" style="margin-top:18px">You now have two commands: <code>docsforge-mcp</code>, the MCP server your client starts, and <code>docsforge</code>, a command-line harvester you can use on its own.</p>
   </section>
 
@@ -154,12 +154,12 @@ playwright install chromium</pre></div>
     <h2 class="rv">9. From a clone</h2>
     <p class="prose rv">If you want to change DocsForge itself, work from the repository instead:</p>
     <div class="platforms two rv-list">
-      <div class="codeblock"><div class="bar">Windows · PowerShell</div><pre>git clone https://github.com/Manasaraa/DocsForge.git
+      <div class="codeblock"><div class="bar">Windows · PowerShell</div><pre>git clone https://github.com/ManovaTech/DocsForge.git
 cd DocsForge
 py -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[dev]"</pre></div>
-      <div class="codeblock"><div class="bar">macOS · Linux</div><pre>git clone https://github.com/Manasaraa/DocsForge.git
+      <div class="codeblock"><div class="bar">macOS · Linux</div><pre>git clone https://github.com/ManovaTech/DocsForge.git
 cd DocsForge
 python3 -m venv .venv
 source .venv/bin/activate
@@ -170,7 +170,7 @@ pip install -e ".[dev]"</pre></div>
       <div class="codeblock"><div class="bar">Run it: this site and /mcp at http://127.0.0.1:8765</div><pre>python main.py</pre></div>
       <div class="codeblock"><div class="bar">Run the test suite</div><pre>pytest</pre></div>
     </div>
-    <p class="note">Point your client at the clone with the venv's own Python: <code>claude mcp add docsforge -- /path/to/DocsForge/.venv/bin/python /path/to/DocsForge/main.py</code> (on Windows, <code>.venv\Scripts\python.exe</code>). A clone keeps its docs in <code>knowledge_base/</code> beside <code>main.py</code>, not in your home folder. The <a class="inline" href="https://github.com/Manasaraa/DocsForge/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">contributing guide</a> has the rest.</p>
+    <p class="note">Point your client at the clone with the venv's own Python: <code>claude mcp add docsforge -- /path/to/DocsForge/.venv/bin/python /path/to/DocsForge/main.py</code> (on Windows, <code>.venv\Scripts\python.exe</code>). A clone keeps its docs in <code>knowledge_base/</code> beside <code>main.py</code>, not in your home folder. The <a class="inline" href="https://github.com/ManovaTech/DocsForge/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">contributing guide</a> has the rest.</p>
   </section>
 
   <section class="section" id="trouble">
@@ -194,11 +194,11 @@ pip install -e ".[dev]"</pre></div>
       </div>
       <div class="qa">
         <h3>"requires a different Python"</h3>
-        <p>DocsForge needs Python 3.11 or newer. Install one from python.org, then <code>pipx install --python 3.12 git+https://github.com/Manasaraa/DocsForge</code>.</p>
+        <p>DocsForge needs Python 3.11 or newer. Install one from python.org, then <code>pipx install --python 3.12 git+https://github.com/ManovaTech/DocsForge</code>.</p>
       </div>
       <div class="qa">
         <h3>"git" is not recognised</h3>
-        <p>Install Git, or skip it: <code>pipx install https://github.com/Manasaraa/DocsForge/archive/refs/heads/main.zip</code> installs the same thing from a download.</p>
+        <p>Install Git, or skip it: <code>pipx install https://github.com/ManovaTech/DocsForge/archive/refs/heads/main.zip</code> installs the same thing from a download.</p>
       </div>
       <div class="qa">
         <h3>The model says a harvest is still running</h3>
@@ -206,7 +206,7 @@ pip install -e ".[dev]"</pre></div>
       </div>
       <div class="qa">
         <h3>Something else</h3>
-        <p><a class="inline" href="https://github.com/Manasaraa/DocsForge/issues" target="_blank" rel="noopener noreferrer">Open an issue</a> with what you ran and what it printed. The log in <code>~/.docsforge/logs</code> usually shows what happened.</p>
+        <p><a class="inline" href="https://github.com/ManovaTech/DocsForge/issues" target="_blank" rel="noopener noreferrer">Open an issue</a> with what you ran and what it printed. The log in <code>~/.docsforge/logs</code> usually shows what happened.</p>
       </div>
     </div>
   </section>

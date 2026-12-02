@@ -30,7 +30,7 @@ import sys
 
 import requests
 
-REPO = "Manasaraa/DocsForge"
+REPO = "ManovaTech/DocsForge"
 OUT = pathlib.Path(__file__).resolve().parent / "site_src" / "contributors.json"
 DEFAULT_EXCLUDE = ["claude"]
 
