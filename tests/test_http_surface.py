@@ -188,9 +188,15 @@ def test_the_home_page_shows_who_built_it(gated):
     assert "Built by Raj Patel" in section
     for href in DEVELOPER_LINKS:
         assert f'href="{href}"' in section, href
-    # and every page's footer leads there
+    assert 'href="https://github.com/ManovaTech/DocsForge/issues"' in section
+    # and every page's footer leads there. Its "GitHub" is the repository; the
+    # developer's profile beside it says whose it is.
     for path in PUBLIC:
-        assert 'href="/#developer"' in gated.get(path).text, path
+        text = gated.get(path).text
+        assert 'href="/#developer"' in text, path
+        foot = text[text.index('<footer'):]
+        assert re.search(r'href="https://github\.com/ManovaTech/DocsForge"[^>]*>GitHub</a>', foot), path
+        assert re.search(r'href="https://github\.com/R204570"[^>]*>Raj\'s GitHub</a>', foot), path
 
 
 def test_robots_allows_the_site_points_at_the_sitemap_and_keeps_mcp_out(gated):
@@ -466,6 +472,17 @@ def test_the_committed_site_is_what_build_site_builds():
     dates = build_site.recorded_lastmods()
     assert set(dates) == set(build_site.PATHS.values())
     assert (build_site.SITE / "sitemap.xml").read_text(encoding="utf-8") == build_site.sitemap(dates)
+
+
+def test_the_site_spells_out_the_repository_address_in_one_place():
+    """REPO in scripts/build_site.py: a source writes {{REPO}}, so a move is one line."""
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       "scripts", "site_src")
+    for name in os.listdir(src):
+        if not name.endswith((".html", ".css", ".js", ".json", ".py")):
+            continue
+        with open(os.path.join(src, name), encoding="utf-8") as f:
+            assert not re.search(r"github\.com/[^/\"'<\s]+/DocsForge", f.read(), re.I), name
 
 
 def test_verification_tags_come_from_the_environment_only(gated, monkeypatch):
